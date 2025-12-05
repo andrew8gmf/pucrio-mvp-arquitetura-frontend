@@ -1,0 +1,44 @@
+.team-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 200px);
+  grid-gap: 15px;
+}
+
+.team-item {
+    background-color: gray;
+    text-align: center;
+    padding: 20px;
+}
+
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-gap: 15px;
+  padding-inline-start: 0;
+  margin-top: 8px;
+}
+
+.pokemon-card {
+  list-style: none;
+  padding: 40px;
+  background-color: #f4f4f4;
+  color: #222;
+  text-align: center;
+}
+
+.pokemon-card:hover {
+  animation: bounce 0.5s linear;
+}
+
+.img-container img {
+  height: 180px;
+}
+
+.pokemon-name {
+  text-transform: capitalize;
+  font-weight: normal;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

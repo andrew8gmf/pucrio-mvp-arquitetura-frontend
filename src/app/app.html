@@ -1,40 +1,37 @@
-<div class="container">
-  <h1>Pokemon Team Builder</h1>
-
-  <div class="search-box">
-    <input
-      [(ngModel)]="searchTerm"
-      placeholder="Digite o nome (ex: pikachu)"
-      (keyup.enter)="onSearch()"
-    />
-    <button (click)="onSearch()">Buscar na PokeAPI</button>
+<div class="panel team-panel">
+  <h1>Meu Time ({{ myTeam.length }}/6)</h1>
+  <div class="team-list">
+    <div *ngFor="let member of myTeam" class="team-item">
+      <img [src]="member.sprite_url" [alt]="member.name" />
+      <div class="info">
+        <h2>{{ member.nickname || 'Sem apelido' }}</h2>
+      </div>
+      <button (click)="onUpdateNickname(member)">Editar</button>
+      <button (click)="onDelete(member.id!)">Remover</button>
+    </div>
   </div>
+</div>
 
-  <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+<div class="panel list-panel">
+  <h1>Pokédex ({{ filteredPokemons.length }})</h1>
 
-  <div *ngIf="searchResult" class="card result-card">
-    <h3>Encontrado: {{ searchResult.name | titlecase }}</h3>
-    <img [src]="searchResult.sprite_url" alt="Sprite" />
-    <p>Tipos: {{ searchResult.types.join(', ') }}</p>
-    <button (click)="addToTeam()">+ Adicionar ao Time</button>
-  </div>
+  <input
+    type="text"
+    placeholder="Pesquisar Pokémon..."
+    [ngModel]="searchTerm"
+    (ngModelChange)="onSearch($event)"
+    class="search-input"
+  />
 
-  <hr />
-
-  <h2>Meu Time ({{ myTeam.length }}/6)</h2>
-
-  <div class="team-grid">
-    <div *ngFor="let p of myTeam" class="card team-card">
-      <img [src]="p.sprite_url" />
-      <h4>{{ p.name | titlecase }}</h4>
-
-      <div class="edit-box">
-        <label>Apelido:</label>
-        <input #nickInput [value]="p.nickname || ''" placeholder="Apelido..." />
-        <button (click)="onUpdateNickname(p, nickInput.value)">Salvar</button>
+  <div class="pokemon-grid">
+    <div *ngFor="let p of filteredPokemons" class="pokemon-card" [title]="p.name | titlecase">
+      <div class="img-container">
+        <img [src]="p.image" loading="lazy" [alt]="p.name" />
       </div>
 
-      <button class="btn-delete" (click)="onDelete(p.id!)">Remover</button>
+      <h2 class="pokemon-name">{{ p.id + '.' }} {{ p.name | titlecase }}</h2>
+
+      <button (click)="addToTeam(p)">Adicionar</button>
     </div>
   </div>
 </div>
