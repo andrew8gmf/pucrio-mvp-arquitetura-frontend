@@ -15,4 +15,4 @@ EXPOSE 4200
 
 # Comando para rodar permitindo acesso externo (0.0.0.0)
 # O parametro --host 0.0.0.0 é CRUCIAL para docker
-CMD ["npm", "start", "--", "--host", "0.0.0.0", "--disable-host-check"]
+CMD ["npm", "start", "--", "--host", "0.0.0.0"]
