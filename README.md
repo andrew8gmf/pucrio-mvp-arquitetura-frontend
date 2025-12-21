@@ -1,59 +1,58 @@
-# PucrioMvpArquiteturaFrontend
+# Introdução
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.10.
+Este repositório contém a API desenvolvida como parte do MVP para a disciplina de Arquitetura de Software, do curso de Pós-Graduação em Engenharia de Software da PUC-Rio.
 
-## Development server
+Interface de usuário desenvolvida em **Angular** que permite aos usuários explorar a Pokédex oficial e montar seu próprio time de combate. O sistema consome dados de uma API externa (PokeAPI) e interage com um backend próprio para persistência do time.
 
-To start a local development server, run:
+## Arquitetura da Aplicação
 
-```bash
-ng serve
-```
+O fluxo de dados segue a arquitetura abaixo, onde o Frontend atua como o orquestrador entre a API pública e o Backend privado:
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+![Arquitetura da Aplicação](image.png)
 
-## Code scaffolding
+## API Externa Utilizada
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+* **Nome:** [PokeAPI](https://pokeapi.co/)
+* **Licença:** BSD (Uso público gratuito)
+* **Cadastro:** Não necessário.
+* **Rotas utilizadas:**
+  * `GET https://pokeapi.co/api/v2/pokemon?limit=151` (Listagem)
+  * `GET https://pokeapi.co/api/v2/pokemon/{name}` (Detalhes)
 
-```bash
-ng generate component component-name
-```
+## Requisitos Atendidos (Métodos HTTP)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+A interface realiza chamadas para o backend utilizando os 4 verbos obrigatórios:
 
-```bash
-ng generate --help
-```
+1. **GET**: Busca a lista de Pokémon do time salvo.
+2. **POST**: Salva um Pokémon escolhido na lista da PokeAPI para o backend.
+3. **PUT**: Altera o apelido do Pokémon no time.
+4. **DELETE**: Remove um Pokémon do time do usuário.
 
-## Building
+## 🛠️ Instruções de Instalação e Execução
 
-To build the project run:
+### Opção A: Executando com Docker (Recomendado)
 
-```bash
-ng build
-```
+1. Na raiz da pasta `frontend`, execute:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+   ```bash
+   docker build -t pokemon-frontend .
+   docker run -p 4200:4200 pokemon-frontend
+   ```
 
-## Running unit tests
+2. Acesse: <http://localhost:4200>
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Opção B: Executando Localmente
 
-```bash
-ng test
-```
+1. Instale as dependências:
 
-## Running end-to-end tests
+    ```bash
+    npm install
+    ```
 
-For end-to-end (e2e) testing, run:
+2. Inicie o servidor:
 
-```bash
-ng e2e
-```
+   ```bash
+   npm start
+   ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+3. A API estará disponível em: <http://localhost:4200>
